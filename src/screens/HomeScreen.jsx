@@ -12,6 +12,7 @@ import CategoryCard from "../components/CategoryCard";
 import DoctorReviewsSection from "./DoctorReviewsSection"; // Import the review section
 import Footer from "../components/Footer";
 
+
 // Use require() for importing images in React Native
 const doctor1Img = require("../assets/doctor1.jpg");
 const doctor2Img = require("../assets/doctor2.jpg");
@@ -30,9 +31,11 @@ const HomeScreen = ({ navigation }) => {
     { id: 6, name: "Orthopedic", image: orthoImg, color: "#e1f5fe" },
   ];
 
+    
+
   return (
     <View style={styles.container}>
-      <Header />
+      <Header/>
       {/* Main content area */}
       <ScrollView showsVerticalScrollIndicator={false}>
         <SearchBar onPress={() => navigation.navigate("Search")} />
@@ -71,7 +74,8 @@ const HomeScreen = ({ navigation }) => {
           </View>
         </View>
         {/* Doctor Reviews Section */}
-        <DoctorReviewsSection /> {/* Add the doctor review section here */}
+        <DoctorReviewsSection />
+        {/* Add the doctor review section here */}
         {/* Health Tips Section */}
         {/* <View style={styles.section}>
           <Text style={styles.sectionTitle}>Health Tips</Text>
@@ -82,9 +86,8 @@ const HomeScreen = ({ navigation }) => {
             </Text>
           </View>
         </View> */}
-        <Footer />
+        <Footer/>
       </ScrollView>
-
     </View>
   );
 };

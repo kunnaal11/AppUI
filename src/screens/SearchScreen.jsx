@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
@@ -7,17 +7,20 @@ import {
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
-} from 'react-native';
-import DoctorCard from '../components/DoctorCard';
-import { getDoctors } from '../utils/api';
+} from "react-native";
+import DoctorCard from "../components/DoctorCard";
+import { getDoctors } from "../utils/api";
+
 
 const SearchScreen = ({ navigation, route }) => {
   const [doctors, setDoctors] = useState([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [filteredDoctors, setFilteredDoctors] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  
 
   // Debounce search input
   useEffect(() => {
@@ -46,7 +49,7 @@ const SearchScreen = ({ navigation, route }) => {
       setDoctors(data);
       setFilteredDoctors(data);
     } catch (err) {
-      setError('Failed to load doctors. Please try again.');
+      setError("Failed to load doctors. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -69,11 +72,11 @@ const SearchScreen = ({ navigation, route }) => {
   const renderDoctor = ({ item }) => (
     <DoctorCard
       doctor={item}
-      onPress={() => navigation.navigate('Doctor', { doctor: item })}
+      onPress={() => navigation.navigate("Doctor", { doctor: item })}
     />
   );
 
-  const clearSearch = () => setSearchQuery('');
+  const clearSearch = () => setSearchQuery("");
 
   return (
     <View style={styles.container}>
@@ -110,10 +113,11 @@ const SearchScreen = ({ navigation, route }) => {
         {loading ? (
           <ActivityIndicator size="small" color="#28328C" />
         ) : error ? (
-          <Text style={[styles.resultsText, { color: 'red' }]}>{error}</Text>
+          <Text style={[styles.resultsText, { color: "red" }]}>{error}</Text>
         ) : (
           <Text style={styles.resultsText}>
-            {filteredDoctors.length} doctor{filteredDoctors.length !== 1 ? 's' : ''} found
+            {filteredDoctors.length} doctor
+            {filteredDoctors.length !== 1 ? "s" : ""} found
           </Text>
         )}
       </View>
@@ -138,18 +142,18 @@ const SearchScreen = ({ navigation, route }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   searchContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     padding: 16,
-    backgroundColor: '#fff',
-    alignItems: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
   },
   searchInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -160,40 +164,40 @@ const styles = StyleSheet.create({
   },
   clearButtonText: {
     fontSize: 18,
-    color: '#888',
+    color: "#888",
   },
   filterButton: {
-    backgroundColor: '#28328C',
+    backgroundColor: "#28328C",
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
   },
   filterText: {
-    color: '#fff',
-    fontWeight: 'bold',
+    color: "#fff",
+    fontWeight: "bold",
   },
   resultsHeader: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
     minHeight: 40,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   resultsText: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   listContainer: {
     padding: 16,
   },
   emptyContainer: {
     padding: 20,
-    alignItems: 'center',
+    alignItems: "center",
   },
   emptyText: {
     fontSize: 16,
-    color: '#999',
+    color: "#999",
   },
 });
 

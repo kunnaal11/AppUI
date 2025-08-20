@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -7,33 +7,42 @@ import {
   TouchableOpacity,
   TextInput,
   Alert,
-} from 'react-native';
-import BookingSlot from '../components/BookingSlot';
+} from "react-native";
+import BookingSlot from "../components/BookingSlot";
 
-const BookingScreen = ({navigation, route}) => {
-  const {doctor} = route.params;
-  const [selectedDate, setSelectedDate] = useState('');
-  const [selectedTime, setSelectedTime] = useState('');
-  const [patientName, setPatientName] = useState('');
-  const [patientPhone, setPatientPhone] = useState('');
-  const [symptoms, setSymptoms] = useState('');
 
-  const dates = ['Today', 'Tomorrow', 'Dec 15', 'Dec 16', 'Dec 17'];
-  const timeSlots = ['09:00 AM', '10:30 AM', '02:00 PM', '04:30 PM', '06:00 PM'];
+const BookingScreen = ({ navigation, route }) => {
+  const { doctor } = route.params;
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [patientName, setPatientName] = useState("");
+  const [patientPhone, setPatientPhone] = useState("");
+  const [symptoms, setSymptoms] = useState("");
+
+    
+
+  const dates = ["Today", "Tomorrow", "Dec 15", "Dec 16", "Dec 17"];
+  const timeSlots = [
+    "09:00 AM",
+    "10:30 AM",
+    "02:00 PM",
+    "04:30 PM",
+    "06:00 PM",
+  ];
 
   const handleBooking = () => {
     if (!selectedDate || !selectedTime || !patientName || !patientPhone) {
-      Alert.alert('Error', 'Please fill all required fields');
+      Alert.alert("Error", "Please fill all required fields");
       return;
     }
 
     Alert.alert(
-      'Booking Confirmed!',
+      "Booking Confirmed!",
       `Your appointment with ${doctor.name} is booked for ${selectedDate} at ${selectedTime}`,
       [
         {
-          text: 'OK',
-          onPress: () => navigation.navigate('Home'),
+          text: "OK",
+          onPress: () => navigation.navigate("Home"),
         },
       ]
     );
@@ -81,7 +90,7 @@ const BookingScreen = ({navigation, route}) => {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Patient Details</Text>
-          
+
           <Text style={styles.inputLabel}>Patient Name *</Text>
           <TextInput
             style={styles.input}
@@ -118,11 +127,15 @@ const BookingScreen = ({navigation, route}) => {
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Date:</Text>
-            <Text style={styles.summaryValue}>{selectedDate || 'Not selected'}</Text>
+            <Text style={styles.summaryValue}>
+              {selectedDate || "Not selected"}
+            </Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Time:</Text>
-            <Text style={styles.summaryValue}>{selectedTime || 'Not selected'}</Text>
+            <Text style={styles.summaryValue}>
+              {selectedTime || "Not selected"}
+            </Text>
           </View>
           <View style={styles.summaryRow}>
             <Text style={styles.summaryLabel}>Fee:</Text>
@@ -143,33 +156,33 @@ const BookingScreen = ({navigation, route}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   doctorSummary: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     margin: 16,
     padding: 16,
     borderRadius: 8,
     borderLeftWidth: 4,
-    borderLeftColor: '#28328C',
+    borderLeftColor: "#28328C",
   },
   doctorName: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 4,
   },
   specialty: {
     fontSize: 14,
-    color: '#1e88e5',
+    color: "#1e88e5",
     marginBottom: 8,
   },
   fee: {
     fontSize: 14,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     margin: 16,
     marginTop: 0,
     padding: 16,
@@ -177,16 +190,16 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 12,
-    color: '#333',
+    color: "#333",
   },
   dateContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   timeContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
   },
   timeSlot: {
     marginRight: 8,
@@ -194,13 +207,13 @@ const styles = StyleSheet.create({
   },
   inputLabel: {
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 8,
-    color: '#333',
+    color: "#333",
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -209,38 +222,38 @@ const styles = StyleSheet.create({
   },
   textArea: {
     height: 80,
-    textAlignVertical: 'top',
+    textAlignVertical: "top",
   },
   summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginBottom: 8,
   },
   summaryLabel: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
   },
   summaryValue: {
     fontSize: 14,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   footer: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: '#eee',
+    borderTopColor: "#eee",
   },
   bookButton: {
-    backgroundColor: '#28328C',
+    backgroundColor: "#28328C",
     borderRadius: 8,
     paddingVertical: 16,
-    alignItems: 'center',
+    alignItems: "center",
   },
   bookButtonText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });
 

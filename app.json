@@ -30,6 +30,19 @@
       "eas": {
         "projectId": "a5cfd87a-177f-41c6-bfb8-1fc3e7ac0148"
       }
-    }
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"
+          ]
+        }
+      ]
+    ]
   }
 }

@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { User } from "lucide-react-native"; // Lucide User Icon
 
+
 const Header = () => {
   const navigation = useNavigation();
 
@@ -22,7 +23,7 @@ const Header = () => {
 
         <View style={styles.rightSection}>
           <TouchableOpacity style={styles.profileButton}  onPress={openDrawer}>
-            <User size={24} color="#28328C" /> {/* Lucide User Icon */}
+           <Text><User size={38} color="#28328C" /> {/* Lucide User Icon */}  </Text>
           </TouchableOpacity>
         </View>
       </View>
